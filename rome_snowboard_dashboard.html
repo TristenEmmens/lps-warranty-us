@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rome Snowboard Warranty — Fiscal Year 2025/26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:   #378ADD;
+    --pink:   #D4537E;
+    --green:  #1D9E75;
+    --amber:  #BA7517;
+    --purple: #7F77DD;
+    --red:    #C0392B;
+    --bg:      #F7F7F5;
+    --surface: #FFFFFF;
+    --border:  #E4E2DC;
+    --text-primary:   #1A1A18;
+    --text-secondary: #6B6B66;
+    --text-muted:     #A8A8A2;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 40px 48px 64px;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 32px;
+  }
+  .header-center { text-align: center; flex: 1; }
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .report-type {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  .brand-logo {
+    height: 52px;
+    width: auto;
+    max-width: 120px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.2) brightness(0.5);
+    mix-blend-mode: multiply;
+  }
+  .logo-placeholder {
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  /* KPI strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .kpi.total::before  { background: var(--pink); }
+  .kpi.model::before  { background: var(--amber); }
+  .kpi.issue::before  { background: var(--purple); }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .kpi-value.small {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    margin-top: 32px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: 0.01em;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-full { margin-bottom: 16px; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  @media print {
+    body { background: white; padding: 20px; }
+    .kpi, .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>  <script>
+    (function() {
+      if (sessionStorage.getItem('lps_auth') !== '1') {
+        window.location.href = 'index_all.html';
+      }
+    })();
+  </script>
+
+<!-- Navigation -->
+<nav style="display:flex;align-items:center;gap:8px;margin-bottom:28px;"><div style="position:relative;" id="overviewDD"><button onclick="toggleDD('overviewDD')" style="font-size:12px;font-weight:500;color:var(--text-primary);padding:6px 14px;background:var(--surface);border:1px solid var(--border);border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;">Overview <span id="overviewDDArrow" style="font-size:10px;transition:transform 0.2s;">&#9660;</span></button><div id="overviewDDMenu" style="display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;min-width:210px;box-shadow:0 4px 16px rgba(0,0,0,0.08);z-index:100;overflow:hidden;"><a href="index_all.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">All Years</a><a href="index.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">25/26</a><a href="index_2425.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">24/25</a><a href="index_2324.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">23/24</a></div></div><div style="position:relative;" id="romeDD"><button onclick="toggleDD('romeDD')" style="font-size:12px;font-weight:500;color:var(--text-primary);padding:6px 14px;background:var(--surface);border:1px solid var(--border);border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;">Rome <span id="romeDDArrow" style="font-size:10px;transition:transform 0.2s;">&#9660;</span></button><div id="romeDDMenu" style="display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;min-width:210px;box-shadow:0 4px 16px rgba(0,0,0,0.08);z-index:100;overflow:hidden;"><a href="rome_snowboard_dashboard.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:500;color:var(--text-primary);text-decoration:none;background:var(--bg);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--bg)';">Rome 25/26 Snowboards ✓</a><a href="rome_2425_snowboard.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">Rome 24/25 Snowboards</a><a href="rome_2324_snowboard.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">Rome 23/24 Snowboards</a></div></div><div style="position:relative;" id="bataleonDD"><button onclick="toggleDD('bataleonDD')" style="font-size:12px;font-weight:500;color:var(--text-primary);padding:6px 14px;background:var(--surface);border:1px solid var(--border);border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;">Bataleon <span id="bataleonDDArrow" style="font-size:10px;transition:transform 0.2s;">&#9660;</span></button><div id="bataleonDDMenu" style="display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;min-width:210px;box-shadow:0 4px 16px rgba(0,0,0,0.08);z-index:100;overflow:hidden;"><a href="bataleon_snowboard_dashboard.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">Bataleon 25/26 Snowboards</a><a href="bataleon_2425_snowboard.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">Bataleon 24/25 Snowboards</a><a href="bataleon_2324_snowboard.html" style="display:block;padding:10px 16px;font-size:12px;font-weight:400;color:var(--text-primary);text-decoration:none;background:var(--surface);" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--surface)';">Bataleon 23/24 Snowboards</a></div></div></nav><script>
+  function toggleDD(id){const menu=document.getElementById(id+'Menu'),arrow=document.getElementById(id+'Arrow');const open=menu.style.display==='block';menu.style.display=open?'none':'block';arrow.style.transform=open?'rotate(0deg)':'rotate(180deg)';}
+  document.addEventListener('click',function(e){['overviewDD','romeDD','bataleonDD'].forEach(function(id){const el=document.getElementById(id);if(el&&!el.contains(e.target)){const m=document.getElementById(id+'Menu');const a=document.getElementById(id+'Arrow');if(m)m.style.display='none';if(a)a.style.transform='rotate(0deg)';}});});
+</script>
+<header class="page-header">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAZlBMVEUAAACBlZMdHR12iIZvgH+Gm5mDmJYeIyN6josyOjlhcm9ldXNRXl0JCQotMzMLDQxbamgUGBdGUU9kdHJyhIJMWVd9kY84QkBASklfbm08RUQbHx9HUlFVY2EnLi0iKCcSFRcvLy9lrifpAAAE3UlEQVR4nO2Z7XbiLBRGk0nA1Pj9kWpbzcz93+RrgEMOxq7VdpaaZ95n/6oHiOwCB4JZ9o/z69kduDs0xIeG+NAQHxriQ0N8aIgPDfGhIT40xIeG+NAQHxriQ0N8aIgPDfGhIT40xIeG+NAQHxriQ0N8aIgPDfGhIT40xIeG+NAQHxriQ0N8aIgPDfGhIT40xIeG+NAQHxriQ0N8aIgPDfGhIT40xIeG+NAQHxriQ8Ofs97XRZPnTVHv3+/2JV/g24Yv5gpblavXYbXSWJs7rDXFQRW1qnGu4o2Kt5fP9fU3BZZ3N8yvuSg0+6TSvDY2qWKKNhZO1BNMP7xrFbaTS2CaPiI2eYKh+96dqtM2g85Zs7llaD9io8PIDXNbxCrnm10zMsyJYR1bbVWrURrmZhVqLD+r8DY0zPuF2Oh/1ygMY6aJ3Vr7GrsY6cqsWpG/h4ZmEZ7b6mhqaBMeZ/iycLzOZNHZk6uwkQq22lyc14ddDNRDw9Aoy/Z6xLSh3e1nmtP8UYZ9qAgRvxJltsVZ2zub89BQMlT5qeHxu11M+blh/698CyHTfZCUqDsWY24QxXDnY2HS+Vg1TsPfYtgtRBmLSjeSPOn+B8HQHl0w5B//2BAbneFSDFv1tz7FZO86KoYfWuBkfWychq0aw9fhMu0II2unmTL0wcZV8Al4Fyb82AxXag6eQrfKtNUsVOmSkRjuffo0nc3SD+HpcGMM6/NC8zjDGNlLHunSYlhxcRO4amWV4cz/4Q5ufuzMYjMcw8uO+jcH778wXHnqeAZ1J8+w3avzpmOtJrIYnvzG4hKsnwY2u7EOr3mcoZwx5Juty55ieLhqppJRbxgcLsVVcB2V4RXWtl8xPPeGq7BPXg5ua5mv+/Eamsq/AErSTN8X+y3zXe2HMb9kGxsKZ6M1bGah+Ki2hRutzFwb+hG/5N3ataqym4ZPyzTJIozFeltQyLm6W6tiWMe9JaScVb/Z6N1iu55ovtvhnxtup9Njnb5WqGKb3j7J5K1Tw4VfiL6ReY1b6zh2fPepEMW1lA+cO+TUYzepYRi8MubU8Z1L45DF24g4rHoQ5TienLxrVTsPx6Dp6Az7vstpSg6m6t4mW0lsqw07o02ft1z63Y7PsB0IxYlbnX1gXsc34Mm14bI3dIUjNJSVk5uP6wq5KTeL8+GYx/sW31dtGO8HwgtlfWO3KLZ1wsPuaYLhcrBj9NeC1uqbqvCeFA3d/cUp1b9l+LSbKHl7kh3QxnuZopfSmPaGYX919/ap4dVjHm6Yxa+WzXhe3eqbfckSw3AoiK3dp3KUhpIP1VtvOTja2eYshamhjNpudIa2f8eXWWn6n6D2NumeNdv+CTJL/V3Vh/9kZtrQTeinGTaVZz4M6V9nZpVx59YuN9i6VSWT3Nf2Y/juG4chLn1R043hSh6b0tzb8Ouc99uyKMr6NPx18ZHwV258vm242JXPZXf/XGqfy/N+IX0UNKQhDbNFVTyXajxnmpFAQ3xoiA8N8aEhPjTEh4b40BAfGuJDQ3xoiA8N8aEhPjTEh4b40BAfGuJDQ3xoiA8N8aEhPjTEh4b40BAfGuJDQ3xoiA8N8aEhPjTEh4b40BAfGuJDQ3xoiA8N8aEhPjTEh4b40BAfGuJDQ3xoiA8N8aEhPv8Hw1//OH/+A+MUQu+lvO8GAAAAAElFTkSuQmCC" alt="Rome logo" class="brand-logo">
+  <div class="header-center">
+    <h1 class="page-title">Rome Snowboards</h1>
+    <p class="report-type">LPS / LUS Warranty &middot; Fiscal Year Report</p>
+    <p class="page-subtitle">196 cases &middot; 2025&ndash;2026 Fiscal Year</p>
+  </div>
+  <div class="logo-placeholder"></div>
+</header>
+
+<!-- KPIs -->
+<div class="kpi-strip">
+  <div class="kpi total">
+    <p class="kpi-label">Total snowboard cases</p>
+    <p class="kpi-value">196</p>
+    <p class="kpi-sub">Rome snowboards only</p>
+  </div>
+  <div class="kpi model">
+    <p class="kpi-label">Highest case model</p>
+    <p class="kpi-value small">RO.24.10.AGNT.154</p>
+    <p class="kpi-sub">7 cases (tied #1)</p>
+  </div>
+  <div class="kpi issue">
+    <p class="kpi-label">Top issue code</p>
+    <p class="kpi-value small">TS-BB</p>
+    <p class="kpi-sub">90 cases &mdash; 46% of total</p>
+  </div>
+</div>
+
+<!-- Charts row 1 -->
+<p class="section-label">Issues &amp; Models</p>
+<div class="grid-2" style="margin-bottom:16px;">
+  <div class="card">
+    <p class="card-title">Top 10 snowboard issue codes</p>
+    <div class="legend" style="margin-bottom:10px;">
+      <span class="legend-item"><span class="legend-dot" style="background:#D4537E"></span>TS-BB 90</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#7F77DD"></span>DE-BD 42</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>ES-ES 24</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>DE-TS 21</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#BA7517"></span>TS-VA 6</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#888780"></span>Others 9</span>
+    </div>
+    <div style="position:relative;height:260px;">
+      <canvas id="issueChart" role="img" aria-label="Pie chart of top issue codes for Rome snowboards. TS-BB leads with 90.">TS-BB 90, DE-BD 42, ES-ES 24, DE-TS 21, TS-VA 6, BR-GE 4, TS-CH 3, DE-SW 3, BP-BL 1, TS-CO 1.</canvas>
+    </div>
+  </div>
+  <div class="card">
+    <p class="card-title">25/26 Inline highest volume models</p>
+    <div style="position:relative;height:300px;">
+      <canvas id="boardsChart" role="img" aria-label="Horizontal bar chart of 25/26 inline highest volume Rome snowboard models.">RO.26.10.CREW.157: 5, RO.26.10.FISH.160: 2, RO.26.10.CREW.161W: 2, all others: 1.</canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Factory -->
+<p class="section-label">Factory &amp; Model Breakdown</p>
+<div class="card grid-full">
+  <p class="card-title">Total cases from each factory</p>
+  <div style="position:relative;height:200px;">
+    <canvas id="mfgChart" role="img" aria-label="Column chart of factories producing Rome snowboards. SWS leads with 177 cases.">SWS Sports Boards Industries LLC 177, Titan Sports Co. Ltd 16, Playmaker Co. LTD 1.</canvas>
+  </div>
+</div>
+
+<!-- Model overview -->
+<div class="card grid-full">
+  <p class="card-title">Cases by board model</p>
+  <div style="position:relative;height:520px;">
+    <canvas id="modelChart" role="img" aria-label="Horizontal bar chart of cases by Rome snowboard model. Stale Crewzer leads with 29 cases.">Stale Crewzer 29, Agent 26, Artifact Pro 25, Party Mod 18, Gang Plank 13, Stale Fish 11, Renegade 10, Agent Pro 10, Artifact 8, Freaker 8, Ravine 7, Ravine Select 6, Warden 5, Mechanic 4, Heist 3, Womens Ravine 3, Muse 2, Service Dog 2, Royal 2, Ravine Pro 1.</canvas>
+  </div>
+</div>
+
+<!-- TS-BB Factory breakdown -->
+<p class="section-label" style="margin-top:32px;">TS-BB Issue — Factory Source</p>
+<div class="grid-2" style="margin-bottom:16px;">
+  <div class="card">
+    <p class="card-title">TS-BB cases by factory</p>
+    <div class="legend" style="margin-bottom:10px;">
+      <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>SWS Sports Boards — 86 (95.6%)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Titan Sports Co. — 2 (2.2%)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#BA7517"></span>Playmaker Co. — 1 (1.1%)</span>
+    </div>
+    <div style="position:relative;height:260px;">
+      <canvas id="tsbbChart" role="img" aria-label="Pie chart of TS-BB issue cases by factory. SWS Sports Boards accounts for 95.6% with 86 cases.">SWS Sports Boards 86 (95.6%), Titan Sports Co. 2 (2.2%), Playmaker Co. 1 (1.1%).</canvas>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:0;">
+    <div style="margin-bottom:20px;">
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:20px;margin-bottom:20px;">
+      <p class="kpi-label" style="margin-bottom:6px;">Dominant factory</p>
+      <p style="font-size:16px;font-weight:500;color:var(--text-primary);">SWS Sports Boards</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin-top:4px;">86 of 90 TS-BB cases (95.6%)</p>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:20px;margin-bottom:20px;">
+      <p class="kpi-label" style="margin-bottom:10px;">Top 5 models — TS-BB from SWS</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-secondary);">Agent</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-primary);">17</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-secondary);">Stale Crewzer</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-primary);">13</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-secondary);">Artifact Pro</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-primary);">11</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-secondary);">Gang Plank</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-primary);">7</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-secondary);">Freaker</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-primary);">7</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:20px;">
+      <p class="kpi-label" style="margin-bottom:6px;">TS-BB description</p>
+      <p style="font-size:12px;color:var(--text-secondary);line-height:1.6;">Topsheet bubbling — the most common warranty issue for Rome snowboards this fiscal year.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span>LPS / LUS Warranty Cases &middot; Rome Snowboards &middot; 196 total cases</span>
+  <span>Fiscal Year Apr 2025 &ndash; Mar 2026</span>
+</footer>
+
+<script>
+const BLUE   = '#378ADD';
+const PINK   = '#D4537E';
+const GREEN  = '#1D9E75';
+const AMBER  = '#BA7517';
+const PURPLE = '#7F77DD';
+const GRID   = 'rgba(0,0,0,0.06)';
+const TEXT   = '#9A9A94';
+
+const base = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
+const scaleX    = { ticks: { color: TEXT, font: { size: 11, family: "'DM Sans', sans-serif" } }, grid: { color: GRID }, border: { display: false } };
+const scaleY    = { ticks: { color: TEXT, font: { size: 11, family: "'DM Sans', sans-serif" } }, grid: { color: GRID }, border: { display: false } };
+const scaleYNG  = { ...scaleY, grid: { color: 'transparent' } };
+const scaleXNG  = { ...scaleX, grid: { color: 'transparent' } };
+
+// Issue codes - pie chart
+new Chart(document.getElementById('issueChart'), {
+  type: 'pie',
+  data: {
+    labels: ['TS-BB','DE-BD','ES-ES','DE-TS','TS-VA','BR-GE','TS-CH','DE-SW','BP-BL','TS-CO'],
+    datasets: [{
+      data: [90,42,24,21,6,4,3,3,1,1],
+      backgroundColor: [PINK,PURPLE,BLUE,GREEN,AMBER,'#888780','#C0392B','#16A085','#8E44AD','#2C3E50'],
+      borderWidth: 2,
+      borderColor: '#F7F7F5',
+      hoverOffset: 6
+    }]
+  },
+  options: { ...base, cutout: '0%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} cases` } } } }
+});
+
+// Top boards (RO.26 SKUs only)
+new Chart(document.getElementById('boardsChart'), {
+  type: 'bar',
+  data: {
+    labels: [
+      'RO.26.10.CREW.157','RO.26.10.FISH.160','RO.26.10.CREW.161W',
+      'RO.26.10.PART.158','RO.26.10.AGNT.154','RO.26.10.RVN.159W',
+      'RO.26.10.RVN.152','RO.26.10.CREW.154','RO.26.10.CREW.158W','RO.26.10.ARTP.150'
+    ],
+    datasets: [{
+      label: 'Cases',
+      data: [5,2,2,1,1,1,1,1,1,1],
+      backgroundColor: PINK,
+      borderRadius: 4
+    }]
+  },
+  options: { ...base, indexAxis: 'y', scales: { x: { ...scaleX, ticks: { ...scaleX.ticks, stepSize: 1 } }, y: scaleYNG } }
+});
+
+// Factory - vertical column chart
+new Chart(document.getElementById('mfgChart'), {
+  type: 'bar',
+  data: {
+    labels: ['SWS Sports Boards\nIndustries LLC','Titan Sports\nCo. Ltd','Playmaker\nCo., LTD'],
+    datasets: [{
+      label: 'Cases',
+      data: [177,16,1],
+      backgroundColor: [GREEN, BLUE, AMBER],
+      borderRadius: { topLeft: 6, topRight: 6 },
+      barPercentage: 0.45
+    }]
+  },
+  options: {
+    ...base,
+    scales: {
+      x: { ...scaleXNG, ticks: { color: TEXT, font: { size: 11, family: "'DM Sans', sans-serif" } } },
+      y: { ...scaleY, beginAtZero: true }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} cases` } }
+    }
+  }
+});
+
+// Cases by board model
+new Chart(document.getElementById('modelChart'), {
+  type: 'bar',
+  data: {
+    labels: [
+      'Stale Crewzer','Agent','Artifact','Party Mod','Gang Plank',
+      'Stale Fish','Renegade','Agent Pro','Artifact Pro','Freaker',
+      'Ravine','Ravine Select','Warden','Mechanic','Heist',
+      "Women's Ravine",'Muse','Service Dog','Royal','Ravine Pro'
+    ],
+    datasets: [{
+      label: 'Cases',
+      data: [29,26,25,18,13,11,10,10,8,8,7,6,5,4,3,3,2,2,2,1],
+      backgroundColor: [
+        PINK,PINK,PINK,PINK,PINK,
+        PURPLE,PURPLE,PURPLE,PURPLE,PURPLE,
+        BLUE,BLUE,BLUE,BLUE,BLUE,
+        GREEN,GREEN,GREEN,GREEN,GREEN
+      ],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    ...base,
+    indexAxis: 'y',
+    scales: {
+      x: { ...scaleX, ticks: { ...scaleX.ticks, stepSize: 5 } },
+      y: { ...scaleYNG, ticks: { color: TEXT, font: { size: 11, family: "'DM Sans', sans-serif" } } }
+    }
+  }
+});
+
+// TS-BB by factory
+new Chart(document.getElementById('tsbbChart'), {
+  type: 'pie',
+  data: {
+    labels: ['SWS Sports Boards Industries LLC','Titan Sports Co. Ltd','Playmaker Co., LTD'],
+    datasets: [{
+      data: [86, 2, 1],
+      backgroundColor: [GREEN, BLUE, AMBER],
+      borderWidth: 2,
+      borderColor: '#F7F7F5',
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    ...base,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            const pct = ((ctx.parsed / 90) * 100).toFixed(1);
+            return ` ${ctx.label}: ${ctx.parsed} cases (${pct}%)`;
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
